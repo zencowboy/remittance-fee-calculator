@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remittance Fee Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Remittance Fee Calculator</h1>
+      <p>Estimate sender cost, recipient payout, and platform margin.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="card">
+        <h2>Inputs</h2>
+        <div class="field">
+          <label for="transfer-amount">Transfer amount (sender currency)</label>
+          <div class="field-input">
+            <span class="prefix">$</span>
+            <input type="number" id="transfer-amount" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fx-spread">FX spread (%)</label>
+          <div class="field-input">
+            <input type="number" id="fx-spread" min="0" step="0.01" placeholder="0.00" />
+            <span class="suffix">%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="network-fee">Network fee (sender currency)</label>
+          <div class="field-input">
+            <span class="prefix">$</span>
+            <input type="number" id="network-fee" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="payout-fee">Payout fee (recipient currency)</label>
+          <div class="field-input">
+            <span class="prefix">$</span>
+            <input type="number" id="payout-fee" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <button id="calculate-btn" class="btn-primary">Calculate</button>
+      </section>
+
+      <section class="card">
+        <h2>Results</h2>
+        <div class="results">
+          <div class="result-row">
+            <span class="result-label">Total cost to sender</span>
+            <span class="result-value" id="total-cost">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Final payout to recipient</span>
+            <span class="result-value" id="final-payout">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Platform margin</span>
+            <span class="result-value" id="platform-margin">—</span>
+          </div>
+        </div>
+        <p class="hint">
+          Assumptions: payout amount is transfer amount minus FX spread and payout fee.
+          Platform margin is FX spread value plus payout fee (excluding network fee).
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Remittance Fee Calculator</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
