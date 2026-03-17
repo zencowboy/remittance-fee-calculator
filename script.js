@@ -123,6 +123,30 @@ function optimizeRoutes() {
       : bestSoFar
   );
 
+  // Clear previous best highlight
+  ["route-a-group", "route-b-group", "route-c-group"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove("route-group--best");
+    }
+  });
+
+  // Highlight best route card
+  const bestGroupId =
+    best.label === "Route A"
+      ? "route-a-group"
+      : best.label === "Route B"
+      ? "route-b-group"
+      : best.label === "Route C"
+      ? "route-c-group"
+      : null;
+  if (bestGroupId) {
+    const bestEl = document.getElementById(bestGroupId);
+    if (bestEl) {
+      bestEl.classList.add("route-group--best");
+    }
+  }
+
   document.getElementById("best-route-name").textContent = best.label;
   document.getElementById("best-route-payout").textContent =
     "$" + formatCurrency(best.finalPayoutToRecipient);
