@@ -48,6 +48,90 @@ function calculate() {
     "$" + formatCurrency(platformMargin);
 }
 
+function calculateRouteMetrics(routeLabel, fxSpreadPercent, networkFee, payoutFee, transferAmount) {
+  const fxSpreadValue = (transferAmount * fxSpreadPercent) / 100;
+  const totalCostToSender = transferAmount + networkFee;
+  const finalPayoutToRecipient = Math.max(
+    transferAmount - fxSpreadValue - payoutFee,
+    0
+  );
+  const platformMargin = fxSpreadValue + payoutFee;
+
+  return {
+    label: routeLabel,
+    totalCostToSender,
+    finalPayoutToRecipient,
+    platformMargin,
+  };
+}
+
+function optimizeRoutes() {
+  const transferAmount = parseNumber(
+    document.getElementById("transfer-amount").value
+  );
+
+  if (transferAmount <= 0) {
+    document.getElementById("best-route-name").textContent =
+      "Enter transfer amount first";
+    document.getElementById("best-route-payout").textContent = "—";
+    document.getElementById("best-route-cost").textContent = "—";
+    document.getElementById("best-route-margin").textContent = "—";
+    return;
+  }
+
+  const routes = [
+    {
+      label: "Route A",
+      fx: parseNumber(document.getElementById("route-a-fx").value),
+      network: parseNumber(document.getElementById("route-a-network").value),
+      payout: parseNumber(document.getElementById("route-a-payout").value),
+    },
+    {
+      label: "Route B",
+      fx: parseNumber(document.getElementById("route-b-fx").value),
+      network: parseNumber(document.getElementById("route-b-network").value),
+      payout: parseNumber(document.getElementById("route-b-payout").value),
+    },
+    {
+      label: "Route C",
+      fx: parseNumber(document.getElementById("route-c-fx").value),
+      network: parseNumber(document.getElementById("route-c-network").value),
+      payout: parseNumber(document.getElementById("route-c-payout").value),
+    },
+  ];
+
+  const activeRoutes = routes.filter(
+    (r) => r.fx > 0 || r.network > 0 || r.payout > 0
+  );
+
+  if (activeRoutes.length === 0) {
+    document.getElementById("best-route-name").textContent =
+      "Enter at least one route";
+    document.getElementById("best-route-payout").textContent = "—";
+    document.getElementById("best-route-cost").textContent = "—";
+    document.getElementById("best-route-margin").textContent = "—";
+    return;
+  }
+
+  const metrics = activeRoutes.map((r) =>
+    calculateRouteMetrics(r.label, r.fx, r.network, r.payout, transferAmount)
+  );
+
+  const best = metrics.reduce((bestSoFar, current) =>
+    current.finalPayoutToRecipient > bestSoFar.finalPayoutToRecipient
+      ? current
+      : bestSoFar
+  );
+
+  document.getElementById("best-route-name").textContent = best.label;
+  document.getElementById("best-route-payout").textContent =
+    "$" + formatCurrency(best.finalPayoutToRecipient);
+  document.getElementById("best-route-cost").textContent =
+    "$" + formatCurrency(best.totalCostToSender);
+  document.getElementById("best-route-margin").textContent =
+    "$" + formatCurrency(best.platformMargin);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("calculate-btn");
   button.addEventListener("click", calculate);
@@ -60,5 +144,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     })
   );
+
+  const optimizeButton = document.getElementById("optimize-btn");
+  if (optimizeButton) {
+    optimizeButton.addEventListener("click", optimizeRoutes);
+  }
 });
 

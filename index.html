@@ -72,6 +72,166 @@
           Platform margin is FX spread value plus payout fee (excluding network fee).
         </p>
       </section>
+
+      <section class="card">
+        <h2>Route Optimizer</h2>
+        <p class="hint">
+          Use the same transfer amount and compare up to three routes. The best route is
+          the one that gives the highest payout to the recipient.
+        </p>
+
+        <div class="route-groups">
+          <div class="route-group">
+            <div class="route-title">Route A</div>
+            <div class="field">
+              <label for="route-a-fx">FX spread (%)</label>
+              <div class="field-input">
+                <input
+                  type="number"
+                  id="route-a-fx"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="route-a-network">Network fee (sender currency)</label>
+              <div class="field-input">
+                <span class="prefix">$</span>
+                <input
+                  type="number"
+                  id="route-a-network"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="route-a-payout">Payout fee (recipient currency)</label>
+              <div class="field-input">
+                <span class="prefix">$</span>
+                <input
+                  type="number"
+                  id="route-a-payout"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="route-group">
+            <div class="route-title">Route B</div>
+            <div class="field">
+              <label for="route-b-fx">FX spread (%)</label>
+              <div class="field-input">
+                <input
+                  type="number"
+                  id="route-b-fx"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="route-b-network">Network fee (sender currency)</label>
+              <div class="field-input">
+                <span class="prefix">$</span>
+                <input
+                  type="number"
+                  id="route-b-network"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="route-b-payout">Payout fee (recipient currency)</label>
+              <div class="field-input">
+                <span class="prefix">$</span>
+                <input
+                  type="number"
+                  id="route-b-payout"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="route-group">
+            <div class="route-title">Route C</div>
+            <div class="field">
+              <label for="route-c-fx">FX spread (%)</label>
+              <div class="field-input">
+                <input
+                  type="number"
+                  id="route-c-fx"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="route-c-network">Network fee (sender currency)</label>
+              <div class="field-input">
+                <span class="prefix">$</span>
+                <input
+                  type="number"
+                  id="route-c-network"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="route-c-payout">Payout fee (recipient currency)</label>
+              <div class="field-input">
+                <span class="prefix">$</span>
+                <input
+                  type="number"
+                  id="route-c-payout"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="optimize-btn" class="btn-primary">Find best route</button>
+
+        <div class="results results-compact">
+          <div class="result-row">
+            <span class="result-label">Best route</span>
+            <span class="result-value" id="best-route-name">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Payout to recipient</span>
+            <span class="result-value" id="best-route-payout">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Total cost to sender</span>
+            <span class="result-value" id="best-route-cost">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Platform margin</span>
+            <span class="result-value" id="best-route-margin">—</span>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="app-footer">

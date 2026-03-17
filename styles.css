@@ -226,6 +226,39 @@ input[type="number"]:focus {
   line-height: 1.4;
 }
 
+.route-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .route-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.route-group {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.route-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.results-compact {
+  margin-top: 10px;
+}
+
 .app-footer {
   margin-top: 18px;
   text-align: center;
